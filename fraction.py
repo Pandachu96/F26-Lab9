@@ -56,7 +56,11 @@ class Fraction :
    #      
    def __sub__(self, rhsValue) :
     # complete this method following the example of __add__ method
-      
+      num = (self._numerator * rhsValue._denominator - 
+                self._denominator * rhsValue._numerator)
+      den = self._denominator * rhsValue._denominator
+      return Fraction(num, den)
+   
    ## Determines if this fraction is equal to another fraction.
    #  @param rhsValue the right-hand side fraction 
    #  @return True if the fractions are equal
@@ -71,6 +75,8 @@ class Fraction :
    #            
    def __ne__(self, rhsValue) :
       # complete this method following the example of __eq_ method
+      return (self._numerator != rhsValue._numerator and
+              self._denominator != rhsValue._denominator)
 
  ## Determines if this fraction is less than another fraction.
    #  @param rhsValue the right-hand side fraction 
@@ -86,6 +92,8 @@ class Fraction :
    #            
    def __le__(self, rhsValue) :
       # complete this method following the example of __lt__ method
+      return (self._numerator * rhsValue._denominator <=
+              self._denominator * rhsValue._numerator)
 
    ## Determines if this fraction is greater than another fraction.
    #  @param rhsValue the right-hand side fraction 
@@ -93,6 +101,8 @@ class Fraction :
    #            
    def __gt__(self, rhsValue) :
       # complete this method following the example of __lt__ method
+      return (self._numerator * rhsValue._denominator >
+                  self._denominator * rhsValue._numerator)
      
    ## Determines if this fraction is greater than or equal to another fraction.
    #  @param rhsValue the right-hand side fraction 
@@ -100,6 +110,8 @@ class Fraction :
    #            
    def __ge__(self, rhsValue) :
       # complete this method following the example of __lt__ method
+      return (self._numerator * rhsValue._denominator >=
+                        self._denominator * rhsValue._numerator)
      
    ## Converts a fraction to a floating-point number.
    #  @return the floating-point value of this fraction
